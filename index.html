@@ -4,7 +4,7 @@
 <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>My Website</title>
+    <title>Theo</title>
     <meta name="description" content="A clean starting point for a web page." />
     <link rel="stylesheet" href="styles.css" />
 </head>
@@ -14,18 +14,12 @@
         <section class="landing-section">
             <div class="section-margin">
                 <nav class="navigation-bar">
-                    <a href="#aboutme" class="navigation-bar-link">
-                        ABOUT ME
-                    </a>
-                    <a href="#aboutme" class="navigation-bar-link">
-                        SKILLS
-                    </a>
-                    <a href="#aboutme" class="navigation-bar-link">
-                        GALLERY
-                    </a>
-                    <a href="#aboutme" class="navigation-bar-link">
-                        CONTACT
-                    </a>
+                    <a href="#aboutme" class="navigation-bar-link">ABOUT ME</a>
+                    <a href="#education" class="navigation-bar-link">EDUCATION</a>
+                    <a href="#skills" class="navigation-bar-link">SKILLS</a>
+                    <a href="#gallery" class="navigation-bar-link">GALLERY</a>
+                    <a href="#contact" class="navigation-bar-link">CONTACT</a>
+                </nav>
                 </nav>
                 <div class="hero">
                     <h1 class="hero-usp">
@@ -46,9 +40,13 @@
             </div>
         </section>
 
-        <section class="about-me-section">
+        <section id="aboutme" class="about-me-section">
+            <img src="/public/images/aboutmeimage.webp" class="about-me-image" />
             <div class="section-margin">
-                <img src="/public/images/aboutmeimage.png" class="about-me-image" />
+
+                <p class='section-label'>
+                    The person behind the code.
+                </p>
                 <p class="paragraph">
                     lorem ipsum dolor sit amet consectetur adipiscing elit distinctio
                     est consequatur exercitation et deserunt occaecat sunt cumque quod
@@ -62,37 +60,67 @@
             </div>
 
         </section>
-        <section class="skills-section">
+        <section id="education" class="education-section">
+            <div class="section-margin">
+                <div class="education-container">
+                    <img class="education-image" src="/public/images/educationimage.webp" />
+                    <div class="education-paragraph-container">
+                        <p>
+                            Cavite State University – Trece Martires City Campus
+                            Currently pursuing a college degree, building foundational knowledge and skills in
+                            Information and Technology
+                            2026 – 2030 (Present)
+                        </p>
+                        <p>
+                            Luis Y. Ferrer Jr. Senior High School
+                            Graduated with Honors under the TVL – ICT strand, specializing in Java programming and
+                            Oracle-related technologies
+                            2024 – 2026 (Graduated)
+                        </p>
+                        <h3 class="section-header">
+                            EDUCATION
+                        </h3>
+
+
+                    </div>
+                </div>
+            </div>
+
+        </section>
+        <section id="skills" class="skills-section">
             <div class="section-margin">
                 <div class="skills-images-container">
                     <div class="skills-images-item">
-                        <img src="/public/images/html.png"  class="skills-images-item-icon" />
-                         <p class="skills-images-item-label">
+                        <img src="/public/images/html.png" class="skills-images-item-icon" />
+                        <p class="skills-images-item-label">
                             HTML
                         </p>
                     </div>
                     <div class="skills-images-item">
-                        <img src="/public/images/css.png"  class="skills-images-item-icon"/>
-                         <p class="skills-images-item-label">
+                        <img src="/public/images/css.png" class="skills-images-item-icon" />
+                        <p class="skills-images-item-label">
                             CSS
                         </p>
                     </div>
 
                     <div class="skills-images-item">
                         <img src="/public/images/oracle.png" class="skills-images-item-icon" />
-                         <p class="skills-images-item-label">
+                        <p class="skills-images-item-label">
                             ORACLE
                         </p>
                     </div>
 
                     <div class="skills-images-item">
-                        <img src="/public/images/java.png"  class="skills-images-item-icon"/>
+                        <img src="/public/images/java.png" class="skills-images-item-icon" />
                         <p class="skills-images-item-label">
                             JAVA
                         </p>
                     </div>
 
                 </div>
+                <p class="section-label">
+                    Things I've learned and put into practice.
+                </p>
                 <p class="paragraph">
                     lorem ipsum dolor sit amet consectetur adipiscing elit distinctio
                     est consequatur exercitation et deserunt occaecat sunt cumque quod
@@ -104,7 +132,7 @@
                     SKILLS
                 </h2>
         </section>
-        <section class="gallery-section">
+        <section id="gallery" class="gallery-section">
             <div class="section-margin">
                 <div class="gallery-grid">
                     <img src="/public/images/galleryimage1.png" class="gallery-item" />
@@ -113,6 +141,9 @@
                     <img src="/public/images/galleryimage4.png" class="gallery-item" />
                 </div>
                 <div>
+                    <p class="section-label">
+                        Things I've learned and put into practice.
+                    </p>
                     <p class="paragraph">
                         lorem ipsum dolor sit amet consectetur adipiscing elit distinctio est
                         consequatur exercitation et deserunt occaecat sunt cumque
@@ -123,21 +154,24 @@
                 </div>
             </div>
         </section>
-        <footer class="contact-section">
-            <a class="contact-section-link">
-                instagram.com/theodanlag
+        <footer id="contact" class="contact-section">
+            <a class="contact-section-link" href="https://instagram.com/yourusername" target="_blank"
+                rel="noopener noreferrer">
+                instagram.com/yourusername
             </a>
-            <a class="contact-section-link">
-                instagram.com/theodanlag
+            <a class="contact-section-link" href="https://facebook.com/yourusername" target="_blank"
+                rel="noopener noreferrer">
+                facebook.com/yourusername
             </a>
             <h3 class="contact-section-header">
                 Theo Danlag
             </h3>
-            <a class="contact-section-link">
-                instagram.com/theodanlag
+            <a class="contact-section-link" href="https://github.com/yourusername" target="_blank"
+                rel="noopener noreferrer">
+                github.com/yourusername
             </a>
-            <a class="contact-section-link">
-                instagram.com/theodanlag
+            <a class="contact-section-link" href="mailto:youremail@example.com">
+                youremail@example.com
             </a>
         </footer>
     </main>

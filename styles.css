@@ -4,6 +4,10 @@
     --section-height: 50cqw;
     --primary-gray: #263336;
     --primary-azure-gray: #28373b;
+        /* Image enhancement */
+    --image-contrast: 1.15;
+    --image-brightness: 1.05;
+    --image-saturation: 1.08;
 }
 
 
@@ -23,21 +27,39 @@
 body {
     margin: 0;
     padding: 0;
+    background-color: var(--primary-gray);
 }
 
 main {
     container-type: inline-size;
-      display: flex;
-
+    display: flex;
+    width: 85%;
+    margin-right: auto;
+    margin-left: auto;
     flex-direction: column;
-    
-
 }
 
+@media (max-width: 1024px) {
+    main {
+        width: 85%;
+    }
+}
+
+@media (max-width: 768px) {
+    main {
+        width: 90%;
+    }
+}
+
+@media (max-width: 480px) {
+    main {
+        width: 96%;
+    }
+}
 
 /** GLOBAL STYLES */
 .section-header {
-    font-size: 6cqw;
+    font-size: 4cqw;
     color: white;
     z-index: 10;
     position: relative;
@@ -49,6 +71,7 @@ main {
 font-size: 1.5cqw;
     text-align: justify;
     color: white;
+    margin: 0;
     position: relative;
     font-family: "Poppins";
 }
@@ -59,6 +82,24 @@ font-size: 1.5cqw;
     margin-left: auto;
 }
 
+.section-label {
+    font-size: 1cqw;
+    color: white;
+    margin: 0.5cqw;
+    position: relative;
+    text-align: center;
+    font-family: "Poppins";
+}
+
+
+.education-image,
+.gallery-item,
+.skills-images-item-icon {
+    filter:
+        contrast(1.12)
+        brightness(1.04)
+        saturate(1.08);
+}
 
 /** FIRST SECTION (HOME PAGE) */
 
@@ -73,13 +114,14 @@ font-size: 1.5cqw;
     content: "";
     position: absolute;
     inset: 0;
-    background: url('/public/images/landingpageimage.png') center / cover no-repeat;
-    mask-image: linear-gradient(
-        to bottom,
-        black 0%,
-        transparent 100%
-    );
+    background: url('/public/images/homepagebg.webp') center / cover no-repeat;
+
+    filter:
+        contrast(var(--image-contrast))
+        brightness(var(--image-brightness))
+        saturate(var(--image-saturation));
 }
+
 
 
 
@@ -87,7 +129,7 @@ font-size: 1.5cqw;
     padding: 2cqw 0 2cqw 0;
     display: flex;
     align-items: center;
-    justify-content: flex-end;
+    justify-content: flex-start;
     position: relative;
     color: white;
     font-family: "Poppins";
@@ -160,11 +202,78 @@ font-size: 1.5cqw;
     width: 100%;
     height: var(--section-height);
     background-color: var(--primary-blue);
+    z-index: 0;
+}
+
+.about-me-section::before {
+    content: "";
+    position: absolute;
+    z-index: -5;
+    inset: 0;
+    background: url('/public/images/aboutmebg.webp') center / cover no-repeat;
+
+    filter:
+        contrast(var(--image-contrast))
+        brightness(var(--image-brightness))
+        saturate(var(--image-saturation));
 }
 
 .about-me-image {
     width: 100%;
     height: 20cqw;
+    margin-top: 5cqw;
+    position: relative;
+}
+
+/** THIRD (EDUCATION) */
+.education-section {
+    position: relative;
+    width: 100%;
+    height: var(--section-height);
+    background-color: var(--primary-gray);
+    display: flex; 
+    flex-direction: row;
+}
+
+.education-section::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: url('/public/images/educationbg.webp') center / cover no-repeat;
+
+    filter:
+        contrast(var(--image-contrast))
+        brightness(var(--image-brightness))
+        saturate(var(--image-saturation));
+}
+
+.education-image {
+    width: 60cqw;
+    height: 40cqw;
+    position: relative;
+}
+
+.education-container {
+    display: flex;
+    margin-top: 5cqw;
+    flex-direction: row;
+    justify-content: center;
+    align-items: start;
+    gap: 2cqw;
+}
+
+.education-paragraph-container {
+    font-size: 1.5cqw;
+    text-align: justify;
+    color: white;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    height: 40cqw;
+    gap: 1cqw;
+    position: relative;
+    font-family: "Poppins";
 }
 
 /**
@@ -176,6 +285,19 @@ THIRD SECTION (SKILLS) */
     width: 100%;
     height: var(--section-height);
     background-color: var(--primary-gray);
+}
+
+.skills-section::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    background: url('/public/images/skillsbg.webp') center / cover no-repeat;
+
+    filter:
+        contrast(var(--image-contrast))
+        brightness(var(--image-brightness))
+        saturate(var(--image-saturation));
 }
 
 .skills-images-container {
@@ -193,7 +315,12 @@ THIRD SECTION (SKILLS) */
     content: "";
     position: absolute;
     inset: 0;
-    background: url('/public/images/skillsimage.png') center / cover no-repeat;
+    background: url('/public/images/skillsimage.webp') center / cover no-repeat;
+
+    filter:
+        contrast(var(--image-contrast))
+        brightness(var(--image-brightness))
+        saturate(var(--image-saturation));
 }
 
 .skills-images-item {
@@ -237,14 +364,12 @@ FOURTH SECTION (GALLERY) */
     content: "";
     position: absolute;
     inset: 0;
-    background: url('/public/images/gallerymain.png') center / cover no-repeat;
-    mask-image: linear-gradient(
-         to bottom,
-        transparent 0%,
-        black 50%,
-        black 50%,
-        transparent 100%
-    );
+    background: url('/public/images/gallerybg.webp') center / cover no-repeat;
+
+    filter:
+        contrast(var(--image-contrast))
+        brightness(var(--image-brightness))
+        saturate(var(--image-saturation));
 }
 
 .gallery-grid {
